@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* The surface is paper: a bearer bond's ledger stock, with engraving ink and two stamp inks. */
+@theme {
+  --color-paper: #f3efe6;
+  --color-paper-deep: #ebe6da;
+  --color-margin: #e7e1d3;
+  --color-ink: #17140f;
+  --color-graphite: #4a443a;
+  --color-faint: #7d7466;
+  --color-rule: #c8bfa9;
+  --color-rule-soft: #ddd5c3;
+  --color-seal-green: #1e5b3a;
+  --color-seal-red: #9c2a24;
+  --color-ochre: #a8761c;
+
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  ::selection {
+    background: #1e5b3a;
+    color: #f3efe6;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-seal-green);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Small caps section label sitting on a hairline, like a column heading in a ledger. */
+  .label-rule {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-faint);
+  }
+
+  .label-rule::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--color-rule);
+  }
+
+  .field {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--color-rule);
+    padding: 0.5rem 0 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--color-ink);
+    transition: border-color 160ms ease;
+  }
+
+  .field::placeholder {
+    color: #a49a89;
+  }
+
+  .field:hover,
+  .field:focus {
+    border-bottom-color: var(--color-seal-green);
+    outline: none;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.1rem;
+    cursor: pointer;
+    transition: transform 140ms ease, background 140ms ease, color 140ms ease;
+  }
+
+  .btn:hover {
+    background: var(--color-seal-green);
+    border-color: var(--color-seal-green);
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn[disabled] {
+    background: transparent;
+    color: var(--color-faint);
+    border-color: var(--color-rule);
+    cursor: not-allowed;
+  }
+
+  .btn-quiet {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: var(--color-rule);
+  }
+
+  .btn-quiet:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    border-color: var(--color-ink);
+  }
+
+  /* Laid-paper grain, at low opacity, over the whole page. */
+  .grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("/images/paper-grain.jpg");
+    background-size: 420px;
+    opacity: 0.4;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+@keyframes stamp-press {
+  0% {
+    transform: rotate(-7deg) scale(1.35);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(-4deg) scale(0.94);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-5deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-rule {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+.stamp-in {
+  animation: stamp-press 340ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+.row-in {
+  animation: row-in 340ms ease-out both;
+}
+
+.skeleton {
+  animation: pulse-rule 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .stamp-in,
+  .row-in,
+  .skeleton {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "campaign": "",
+  "network": "studio",
+  "contract": "0x1B5183adf364C018dd8ef0321C3Baa8867d8d20E",
+  "token": "",
+  "challenges": [
+    {
+      "name": "the page still names the token",
+      "challenger": "",
+      "pageState": "unchanged",
+      "expected": {
+        "afterChallenge": "dismissed: the stake goes to the team",
+        "stake": "to the team's credit",
+        "status": "LINKED"
+      },
+      "observed": {
+        "challengeTransaction": "",
+        "settleTransaction": "",
+        "status": ""
+      }
+    },
+    {
+      "name": "the page stopped naming the token",
+      "challenger": "",
+      "pageState": "address removed before settlement",
+      "expected": {
+        "afterChallenge": "challenged: a second reading decides",
+        "afterSettle": "upheld: the challenger takes the stake and the bond",
+        "status": "NOT_LINKED"
+      },
+      "observed": {
+        "challengeTransaction": "",
+        "settleTransaction": "",
+        "status": ""
+      }
+    },
+    {
+      "name": "the page is restored before settlement",
+      "challenger": "",
+      "pageState": "address restored before settlement",
+      "expected": {
+        "afterSettle": "dismissed: the link stands and the challenger gets the stake back",
+        "status": "LINKED"
+      },
+      "observed": {
+        "challengeTransaction": "",
+        "settleTransaction": "",
+        "status": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "network": "studio",
+  "label": "Network name shown in the interface",
+  "chainId": 61999,
+  "rpc": "https://rpc.example.org/api",
+  "explorer": "https://scan.example.org",
+  "nativeCurrency": "GEN",
+  "faucet": "sim_fundAccount",
+  "contract": "",
+  "launcher": {
+    "rpc": "https://rpc.example.org/api",
+    "chainId": 0,
+    "factory": "0x0000000000000000000000000000000000000000",
+    "topic": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "event": "LaunchCreated(address indexed token, address indexed creator, uint256 indexed configId, string metadataURI)"
+  }
+}

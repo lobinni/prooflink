@@ -1,0 +1,53 @@
+{
+  "_readme": "Boards the interface can load into empty fields. Placeholders {{contract}}, {{explorer}} and {{network}} are replaced with the active deployment when the samples are served, so a board never goes stale after a redeploy.",
+  "boards": [
+    {
+      "id": "known-address",
+      "title": "Read a known address",
+      "summary": "A token address, a launch block and a page on the site the launch names — the three fields a reading needs.",
+      "fields": {
+        "token": "{{contract}}",
+        "block": 0,
+        "page": "{{explorer}}/address/{{contract}}",
+        "amount": "0.2"
+      },
+      "expected": "The contract answers honestly: with no launcher configured for this deployment there is no launch at that block, so the reading is refused rather than invented."
+    },
+    {
+      "id": "outside-site",
+      "title": "A page outside the claimed website",
+      "summary": "The same launch, but the page sits on a host the launch does not name.",
+      "fields": {
+        "token": "{{contract}}",
+        "block": 0,
+        "page": "https://example.org/token",
+        "amount": "0.2"
+      },
+      "expected": "Refused: the page is not on the website the launch names. Nothing is recorded and no fee moves a claim."
+    },
+    {
+      "id": "live-launch",
+      "title": "The newest launch on the configured launcher",
+      "summary": "Filled from the chain itself — token, launch block and the page the launch names — as soon as a launcher is configured in deployments/networks.json.",
+      "fields": {
+        "token": "",
+        "block": 0,
+        "page": "",
+        "amount": "0.2"
+      },
+      "expected": "A real launch: the reading records Linked, Not linked or Unclear depending on what the page says about the address."
+    },
+    {
+      "id": "deposit",
+      "title": "Credit for bonds and stakes",
+      "summary": "The amount an operator deposits before bonding or challenging, since neither carries GEN with the transaction.",
+      "fields": {
+        "token": "{{contract}}",
+        "block": 0,
+        "page": "{{explorer}}/address/{{contract}}",
+        "amount": "1"
+      },
+      "expected": "Credit of 1 GEN appears in the account panel; the contract's balance grows by exactly that much."
+    }
+  ]
+}

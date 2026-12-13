@@ -1,0 +1,20 @@
+{
+  "_readme": "Deployed ProofLink contracts. The 'contract' field of the active network is the single address the web application, the API routes and every script use. Replace it here after a redeploy; nothing else in the repository stores an address.",
+  "active": "studio",
+  "deployments": [
+    {
+      "network": "studio",
+      "contract": "0x1B5183adf364C018dd8ef0321C3Baa8867d8d20E",
+      "deployedAt": "",
+      "codeFingerprint": "",
+      "launcher": {
+        "rpc": "",
+        "chainId": 0,
+        "factory": "",
+        "topic": ""
+      },
+      "deployedBy": "",
+      "note": "Deployed by the operator on GenLayer Studio. Explorer: https://explorer-studio.genlayer.com/address/0x1B5183adf364C018dd8ef0321C3Baa8867d8d20E"
+    }
+  ]
+}

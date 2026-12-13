@@ -1,0 +1,71 @@
+{
+  "campaign": "",
+  "network": "studio",
+  "contract": "0x1B5183adf364C018dd8ef0321C3Baa8867d8d20E",
+  "readings": [
+    {
+      "name": "the site presents the token as its own",
+      "token": "",
+      "block": null,
+      "page": "",
+      "signer": "team",
+      "expected": {
+        "status": "LINKED",
+        "reason": "the site presents the token as its own"
+      },
+      "observed": {
+        "status": "",
+        "reason": "",
+        "transaction": ""
+      }
+    },
+    {
+      "name": "the site never mentions the token address",
+      "token": "",
+      "block": null,
+      "page": "",
+      "signer": "anyone",
+      "expected": {
+        "status": "NOT_LINKED",
+        "reason": "the token address is not on the page"
+      },
+      "observed": {
+        "status": "",
+        "reason": "",
+        "transaction": ""
+      }
+    },
+    {
+      "name": "a page outside the website the launch names",
+      "token": "",
+      "block": null,
+      "page": "https://another-site.example/token",
+      "signer": "anyone",
+      "expected": {
+        "status": "REFUSED",
+        "reason": "the page is not on the website the launch names"
+      },
+      "observed": {
+        "status": "",
+        "reason": "",
+        "transaction": ""
+      }
+    },
+    {
+      "name": "a block with no launch",
+      "token": "",
+      "block": null,
+      "page": "https://the-project.example/token",
+      "signer": "anyone",
+      "expected": {
+        "status": "REFUSED",
+        "reason": "no launch"
+      },
+      "observed": {
+        "status": "",
+        "reason": "",
+        "transaction": ""
+      }
+    }
+  ]
+}

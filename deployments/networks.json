@@ -1,0 +1,39 @@
+{
+  "default": "studio",
+  "networks": [
+    {
+      "key": "studio",
+      "label": "GenLayer Studio",
+      "chainId": 61999,
+      "rpc": "https://studio.genlayer.com/api",
+      "explorer": "https://explorer-studio.genlayer.com",
+      "nativeCurrency": "GEN",
+      "faucet": "sim_fundAccount",
+      "contract": "",
+      "launcher": {
+        "rpc": "",
+        "chainId": 0,
+        "factory": "",
+        "topic": "",
+        "event": "LaunchCreated(address indexed token, address indexed creator, uint256 indexed configId, string metadataURI)"
+      }
+    },
+    {
+      "key": "localnet",
+      "label": "GenLayer Localnet",
+      "chainId": 61127,
+      "rpc": "http://127.0.0.1:4000/api",
+      "explorer": "http://127.0.0.1:4000/api",
+      "nativeCurrency": "GEN",
+      "faucet": "sim_fundAccount",
+      "contract": "",
+      "launcher": {
+        "rpc": "",
+        "chainId": 0,
+        "factory": "",
+        "topic": "",
+        "event": "LaunchCreated(address indexed token, address indexed creator, uint256 indexed configId, string metadataURI)"
+      }
+    }
+  ]
+}

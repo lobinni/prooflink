@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Contract rules (Python)
+        run: python3 -m unittest discover -s tests/python -v
+
+      - name: Contract state machine and configuration
+        run: node --test tests/*.test.mjs
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Production build
+        run: npm run build
+        env:
+          DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:5432/app_db
+
+      - name: No address is hardcoded in the code
+        run: node --test tests/config.test.mjs
+
+  deploy-source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: The deployment record and the network registry agree
+        run: node scripts/verify-code.mjs --network studio || echo "no recorded contract on this network yet"

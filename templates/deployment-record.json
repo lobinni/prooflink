@@ -1,0 +1,14 @@
+{
+  "network": "studio",
+  "contract": "0x0000000000000000000000000000000000000000",
+  "deployedAt": "YYYY-MM-DDTHH:MM:SSZ",
+  "codeFingerprint": "sha256:",
+  "launcher": {
+    "rpc": "",
+    "chainId": 0,
+    "factory": "",
+    "topic": ""
+  },
+  "deployedBy": "",
+  "note": "What this deployment is for, and which reading campaign it was made for."
+}

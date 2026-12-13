@@ -1,0 +1,17 @@
+{
+  "network": "studio",
+  "contract": "0x1B5183adf364C018dd8ef0321C3Baa8867d8d20E",
+  "purpose": "Find real launches to read, so a campaign starts from chain data instead of a guess.",
+  "launcher": {
+    "factory": "",
+    "topic": "",
+    "event": "LaunchCreated(address indexed token, address indexed creator, uint256 indexed configId, string metadataURI)"
+  },
+  "range": {
+    "from": 0,
+    "to": "latest",
+    "limit": 5
+  },
+  "run": "node scripts/find-launch.mjs --network studio --from 0 --to latest --limit 5",
+  "found": []
+}
